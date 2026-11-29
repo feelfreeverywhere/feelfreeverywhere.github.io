@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Always Feel Free Everywhere | Viagens com a Marta</title>
 <meta name="description" content="Pede o teu orçamento de viagem à Marta Bravo, Travel Partner iCliGo (RNAVT 3301). Orçamentos claros, com tudo o que está e não está incluído.">
+<link rel="alternate" hreflang="pt-PT" href="https://alwaysfeelfreeeverywhere.github.io/alwaysfeelfreeeverywhere/">
+<link rel="alternate" hreflang="en" href="https://alwaysfeelfreeeverywhere.github.io/alwaysfeelfreeeverywhere/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -44,7 +46,8 @@ section{padding:clamp(56px,9vw,104px) 0}
 .top nav{display:flex;gap:22px;align-items:center}
 .top nav a{text-decoration:none;font-weight:600;font-size:.98rem}
 .top nav a:hover{text-decoration:underline}
-@media(max-width:720px){.top nav a:not(.btn){display:none}}
+.top nav a.lang{font-family:var(--head);font-weight:600;border:2px solid var(--petrol);border-radius:999px;padding:6px 12px;line-height:1}
+@media(max-width:720px){.top nav a:not(.btn):not(.lang){display:none}}
 
 .btn{display:inline-block;font-family:var(--head);font-weight:500;font-size:1.05rem;border-radius:999px;padding:13px 26px;text-decoration:none;border:2px solid var(--petrol);background:var(--petrol);color:var(--white);cursor:pointer;transition:background .2s,transform .2s}
 .btn:hover{background:var(--petrol-soft);border-color:var(--petrol-soft)}
@@ -182,6 +185,7 @@ footer .tag{font-family:var(--head);color:var(--sand);margin-top:26px;font-size:
         <a href="#como-funciona">Como funciona</a>
         <a href="#perguntas">Perguntas</a>
         <a class="btn sand" href="#orcamento">Pedir orçamento</a>
+        <a class="lang" href="en/" lang="en" hreflang="en" aria-label="View in English">EN</a>
       </nav>
     </div>
     <div class="grid">
