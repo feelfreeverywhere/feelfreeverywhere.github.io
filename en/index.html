@@ -153,6 +153,14 @@ footer .right{text-align:right}
 footer .tag{font-family:var(--head);color:var(--sand);margin-top:26px;font-size:1.1rem}
 @media(max-width:720px){footer .cols{grid-template-columns:1fr}footer .mid,footer .right{text-align:left}}
 
+/* substack */
+.news{background:var(--cream-deep)}
+.news-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
+.news-grid h2{margin-bottom:.4em}
+.news-actions{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.news-actions a:not(.btn){font-weight:700}
+@media(max-width:760px){.news-grid{grid-template-columns:1fr}}
+
 /* destino da semana */
 .week{background:var(--cream)}
 .week-card{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;background:var(--white);box-shadow:0 22px 50px -30px rgba(47,85,104,.6)}
@@ -346,6 +354,19 @@ footer .tag{font-family:var(--head);color:var(--sand);margin-top:26px;font-size:
   </div>
 </section>
 
+<section class="news" id="substack">
+  <div class="wrap news-grid">
+    <div>
+      <h2>Travel stories and tips</h2>
+      <p>On Substack I share destinations, itinerary ideas and practical advice to help you travel with fewer surprises. New posts arrive straight in your inbox.</p>
+    </div>
+    <div class="news-actions">
+      <a class="btn" href="https://alwaysfeelfreeeverywhere.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a>
+      <a href="https://alwaysfeelfreeeverywhere.substack.com/" target="_blank" rel="noopener">See the publication</a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="cols">
@@ -364,6 +385,7 @@ footer .tag{font-family:var(--head);color:var(--sand);margin-top:26px;font-size:
       <div class="right">
         <div>📞 +351 933 716 161</div>
         <div>✉️ always.feel.free.everywhere@gmail.com</div>
+        <div>✍️ <a href="https://alwaysfeelfreeeverywhere.substack.com/" target="_blank" rel="noopener">Substack</a></div>
       </div>
     </div>
     <div class="tag">Always Feel Free Everywhere. Dream big, collect memories.</div>
