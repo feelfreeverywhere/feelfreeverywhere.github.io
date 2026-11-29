@@ -275,8 +275,9 @@ footer .tag{font-family:var(--head);color:var(--sand);margin-top:26px;font-size:
       <p>Preenche o que já sabes. O resto falamos depois.</p>
       <form id="form" novalidate>
         <div class="fgrid">
-          <div class="f"><label for="nome">O teu nome</label><input id="nome" name="nome" autocomplete="name" required></div>
-          <div class="f"><label for="contacto">Telefone ou email</label><input id="contacto" name="contacto" autocomplete="off" required></div>
+          <div class="f full"><label for="nome">O teu nome</label><input id="nome" name="nome" autocomplete="name" required></div>
+          <div class="f"><label for="telefone">Telefone ou WhatsApp</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex.: 912 345 678"></div>
+          <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="Ex.: nome@email.com"></div>
           <div class="f full"><label for="destino">Para onde queres ir? <i>(ou que tipo de viagem procuras)</i></label><input id="destino" name="destino" placeholder="Ex.: Roma em maio, ou um destino de praia em setembro" required></div>
           <div class="f"><label for="datas">Datas <i>(aproximadas, se não estiverem fechadas)</i></label><input id="datas" name="datas"></div>
           <div class="f"><label for="orc">Orçamento aproximado <i>(opcional)</i></label><input id="orc" name="orc" placeholder="Ex.: até 1500 € por pessoa"></div>
@@ -405,12 +406,15 @@ var DESTINO={
     e.preventDefault();
     var miss=[];
     if(!v('nome'))miss.push('o teu nome');
-    if(!v('contacto'))miss.push('um telefone ou email');
+    if(!v('telefone')&&!v('email'))miss.push('um telefone ou email');
     if(!v('destino'))miss.push('o destino ou a ideia da viagem');
     if(miss.length){erro.textContent='Falta indicares '+miss.join(', ')+'.';return}
     erro.textContent='';
     var lines=['Olá Marta! Gostava de pedir um orçamento de viagem.','',
-      'Nome: '+v('nome'),'Contacto: '+v('contacto'),'Destino ou ideia: '+v('destino')];
+      'Nome: '+v('nome')];
+    if(v('telefone'))lines.push('Telefone: '+v('telefone'));
+    if(v('email'))lines.push('Email: '+v('email'));
+    lines.push('Destino ou ideia: '+v('destino'));
     if(v('datas'))lines.push('Datas: '+v('datas'));
     var viaj=(v('adultos')||'1')+' adulto(s)';
     if(v('criancas')&&v('criancas')!=='0')viaj+=', crianças: '+v('criancas');

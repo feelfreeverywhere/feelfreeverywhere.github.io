@@ -275,8 +275,9 @@ footer .tag{font-family:var(--head);color:var(--sand);margin-top:26px;font-size:
       <p>Fill in what you already know. We'll talk about the rest later.</p>
       <form id="form" novalidate>
         <div class="fgrid">
-          <div class="f"><label for="nome">Your name</label><input id="nome" name="nome" autocomplete="name" required></div>
-          <div class="f"><label for="contacto">Phone or email</label><input id="contacto" name="contacto" autocomplete="off" required></div>
+          <div class="f full"><label for="nome">Your name</label><input id="nome" name="nome" autocomplete="name" required></div>
+          <div class="f"><label for="telefone">Phone or WhatsApp</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="E.g. +351 912 345 678"></div>
+          <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="E.g. name@email.com"></div>
           <div class="f full"><label for="destino">Where would you like to go? <i>(or what kind of trip you're after)</i></label><input id="destino" name="destino" placeholder="E.g. Rome in May, or a beach getaway in September" required></div>
           <div class="f"><label for="datas">Dates <i>(approximate, if not fixed yet)</i></label><input id="datas" name="datas"></div>
           <div class="f"><label for="orc">Approximate budget <i>(optional)</i></label><input id="orc" name="orc" placeholder="E.g. up to €1,500 per person"></div>
@@ -405,12 +406,15 @@ var DESTINO={
     e.preventDefault();
     var miss=[];
     if(!v('nome'))miss.push('your name');
-    if(!v('contacto'))miss.push('a phone number or email');
+    if(!v('telefone')&&!v('email'))miss.push('a phone number or email');
     if(!v('destino'))miss.push('the destination or trip idea');
     if(miss.length){erro.textContent='Please add '+miss.join(', ')+'.';return}
     erro.textContent='';
     var lines=['Hi Marta! I would like to ask for a travel quote.','',
-      'Name: '+v('nome'),'Contact: '+v('contacto'),'Destination or idea: '+v('destino')];
+      'Name: '+v('nome')];
+    if(v('telefone'))lines.push('Phone: '+v('telefone'));
+    if(v('email'))lines.push('Email: '+v('email'));
+    lines.push('Destination or idea: '+v('destino'));
     if(v('datas'))lines.push('Dates: '+v('datas'));
     var viaj=(v('adultos')||'1')+' adult(s)';
     if(v('criancas')&&v('criancas')!=='0')viaj+=', children: '+v('criancas');
