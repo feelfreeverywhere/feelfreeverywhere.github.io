@@ -163,6 +163,7 @@ footer .mid{text-align:center}
 footer .qr{display:inline-flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;font-size:.9rem}
 footer .qr img{border-radius:10px;background:#fff;display:block}
 footer .right{text-align:right}
+footer .copy{margin-top:14px;font-size:.85rem;opacity:.8}
 footer .tag{font-family:var(--head);color:var(--sand);margin-top:26px;font-size:1.1rem}
 @media(max-width:720px){footer .cols{grid-template-columns:1fr}footer .mid,footer .right{text-align:left}}
 
@@ -360,6 +361,7 @@ footer .tag{font-family:var(--head);color:var(--sand);margin-top:26px;font-size:
       </div>
     </div>
     <div class="tag">Always Feel Free Everywhere. Dream big, collect memories.</div>
+    <div class="copy">&copy; <span class="ano">2026</span> Always Feel Free Everywhere &middot; Marta Bravo. All rights reserved.</div>
   </div>
 </footer>
 
@@ -437,5 +439,6 @@ var DESTINO={
   });
 })();
 </script>
+<script>document.querySelectorAll('.ano').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body>
 </html>
