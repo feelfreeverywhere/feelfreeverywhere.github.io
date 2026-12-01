@@ -236,6 +236,20 @@ h2{color:var(--orange);font-weight:600}
 .biz-card h2{margin-bottom:.2em}
 .biz-card p{margin:0}
 .biz-kicker{font-family:var(--head);color:var(--petrol);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+/* visit portugal */
+.pt-visit{background:var(--cream-deep)}
+.pt-kicker{font-family:var(--head);color:var(--petrol);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.pt-ways{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+.pt-way{background:var(--white);border-radius:22px;padding:clamp(22px,4vw,32px);box-shadow:0 18px 40px -28px rgba(47,85,104,.6);display:flex;flex-direction:column}
+.pt-way h3{font-size:1.4rem}
+.pt-way ul{list-style:none;margin:14px 0 22px;display:grid;gap:8px}
+.pt-way li{padding-left:24px;position:relative;font-size:1rem;line-height:1.5}
+.pt-way li::before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--sand)}
+.pt-way .btn{margin-top:auto;align-self:flex-start}
+.pt-places{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pt-places span{background:var(--white);color:var(--petrol);font-family:var(--head);border-radius:999px;padding:7px 16px;font-size:1rem}
+.pt-note{margin-top:22px;font-size:.98rem}
+@media(max-width:760px){.pt-ways{grid-template-columns:1fr}}
 </style>
 <script data-goatcounter="https://feelfreeverywhere.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -250,6 +264,7 @@ h2{color:var(--orange);font-weight:600}
         <a href="#confianca">Why trust me</a>
         <a href="#perguntas">FAQ</a>
         <a href="#destino-da-semana" id="nav-week" hidden>Destination of the week</a>
+        <a href="#visit-portugal">Visit Portugal</a>
         <a href="business-travel.html">Business travel</a>
       </nav>
     </div>
@@ -304,6 +319,38 @@ h2{color:var(--orange);font-weight:600}
         <p>Even when I'm not by your side, I travel with you. I'm available throughout your trip to help with whatever you need.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="pt-visit" id="visit-portugal">
+  <div class="wrap">
+    <p class="pt-kicker">Coming to Portugal?</p>
+    <h2>Visit Portugal with a local by your side</h2>
+    <p>I'm Portuguese and I live here, so I know my country from the inside. Whether you're coming on holiday or for work, I can plan your trip in Portugal from start to finish.</p>
+    <div class="pt-places" aria-label="Places in Portugal">
+      <span>Lisbon &amp; Sintra</span><span>Porto &amp; the Douro Valley</span><span>The Algarve</span><span>Alentejo</span><span>Madeira</span><span>The Azores</span>
+    </div>
+    <div class="pt-ways">
+      <div class="pt-way">
+        <h3>On holiday</h3>
+        <ul>
+          <li>Hotels, car hire, transfers and tours</li>
+          <li>Tailor-made itineraries, from the big cities to the hidden corners</li>
+          <li>Local tips on where to eat, what to see and when to go</li>
+        </ul>
+        <a class="btn" href="#orcamento" id="pt-lazer">Plan my holiday in Portugal</a>
+      </div>
+      <div class="pt-way">
+        <h3>For work</h3>
+        <ul>
+          <li>Hotels close to your office, client or event venue</li>
+          <li>Airport transfers, car hire and train tickets</li>
+          <li>Conferences, trade fairs and team trips in Lisbon, Porto and beyond</li>
+        </ul>
+        <a class="btn" href="business-travel.html">Plan my business trip</a>
+      </div>
+    </div>
+    <p class="pt-note">Everything is booked through iCliGo, a Portuguese travel agency registered with the RNAVT (no. 3301), and I'm here in Portugal if you need anything during your stay.</p>
   </div>
 </section>
 
@@ -528,5 +575,6 @@ var DESTINO={
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){close();fab.focus()}});
 })();
 </script>
+<script>document.getElementById('pt-lazer').addEventListener('click',function(){var d=document.getElementById('destino');if(d&&!d.value)d.value='Portugal'});</script>
 </body>
 </html>
