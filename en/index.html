@@ -250,6 +250,15 @@ h2{color:var(--orange);font-weight:600}
 .pt-places span{background:var(--white);color:var(--petrol);font-family:var(--head);border-radius:999px;padding:7px 16px;font-size:1rem}
 .pt-note{margin-top:22px;font-size:.98rem}
 @media(max-width:760px){.pt-ways{grid-template-columns:1fr}}
+/* memory lane */
+.ml-home{background:var(--cream)}
+.ml-home .sub{margin-bottom:6px}
+.ml-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:28px 0 30px}
+@media(max-width:900px){.ml-grid3{grid-template-columns:1fr}}
+.ml-card{background:var(--white);border-radius:22px;padding:26px 26px 22px;box-shadow:0 18px 40px -28px rgba(47,85,104,.6);border-top:6px solid var(--sand)}
+.ml-quote{font-family:var(--head);font-size:1.15rem;line-height:1.45;color:var(--petrol);white-space:pre-line}
+.ml-who{margin-top:14px;color:#666;font-size:.95rem}
+.ml-who b{color:var(--orange)}
 </style>
 <script data-goatcounter="https://feelfreeverywhere.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -263,6 +272,7 @@ h2{color:var(--orange);font-weight:600}
         <a href="#como-funciona">How it works</a>
         <a href="#confianca">Why trust me</a>
         <a href="#perguntas">FAQ</a>
+        <a href="#ml-home" id="nav-ml" hidden>Memory Lane</a>
         <a href="#destino-da-semana" id="nav-week" hidden>Destination of the week</a>
         <a href="#visit-portugal">Visit Portugal</a>
         <a href="business-travel.html">Business travel</a>
@@ -319,6 +329,15 @@ h2{color:var(--orange);font-weight:600}
         <p>Even when I'm not by your side, I travel with you. I'm available throughout your trip to help with whatever you need.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="ml-home" id="ml-home" hidden>
+  <div class="wrap">
+    <h2>Memory Lane</h2>
+    <p class="sub">Memories from people who have travelled with me.</p>
+    <div class="ml-grid3" id="ml-home-cards"></div>
+    <a class="btn ghost" href="memory-lane.html">See all memories and tips</a>
   </div>
 </section>
 
@@ -575,5 +594,6 @@ var DESTINO={
 })();
 </script>
 <script>document.getElementById('pt-lazer').addEventListener('click',function(){var d=document.getElementById('destino');if(d&&!d.value)d.value='Portugal'});</script>
+<script src="../memory-lane.js"></script>
 </body>
 </html>

@@ -236,6 +236,15 @@ h2{color:var(--orange);font-weight:600}
 .biz-card h2{margin-bottom:.2em}
 .biz-card p{margin:0}
 .biz-kicker{font-family:var(--head);color:var(--petrol);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+/* memory lane */
+.ml-home{background:var(--cream)}
+.ml-home .sub{margin-bottom:6px}
+.ml-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:28px 0 30px}
+@media(max-width:900px){.ml-grid3{grid-template-columns:1fr}}
+.ml-card{background:var(--white);border-radius:22px;padding:26px 26px 22px;box-shadow:0 18px 40px -28px rgba(47,85,104,.6);border-top:6px solid var(--sand)}
+.ml-quote{font-family:var(--head);font-size:1.15rem;line-height:1.45;color:var(--petrol);white-space:pre-line}
+.ml-who{margin-top:14px;color:#666;font-size:.95rem}
+.ml-who b{color:var(--orange)}
 </style>
 <script data-goatcounter="https://feelfreeverywhere.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -249,6 +258,7 @@ h2{color:var(--orange);font-weight:600}
         <a href="#como-funciona">Como funciona</a>
         <a href="#confianca">Porquê confiar</a>
         <a href="#perguntas">Perguntas</a>
+        <a href="#ml-home" id="nav-ml" hidden>Memory Lane</a>
         <a href="#destino-da-semana" id="nav-week" hidden>Destino da semana</a>
         <a href="viagens-de-trabalho.html">Viagens de trabalho</a>
       </nav>
@@ -304,6 +314,15 @@ h2{color:var(--orange);font-weight:600}
         <p>Mesmo sem estar ao teu lado, viajo contigo. Estou disponível durante toda a viagem para te ajudar com o que precisares.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="ml-home" id="ml-home" hidden>
+  <div class="wrap">
+    <h2>Memory Lane</h2>
+    <p class="sub">Memórias de quem já viajou comigo.</p>
+    <div class="ml-grid3" id="ml-home-cards"></div>
+    <a class="btn ghost" href="memory-lane.html">Ver todas as memórias e dicas</a>
   </div>
 </section>
 
@@ -528,5 +547,6 @@ var DESTINO={
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){close();fab.focus()}});
 })();
 </script>
+<script src="memory-lane.js"></script>
 </body>
 </html>
