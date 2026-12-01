@@ -307,5 +307,52 @@ footer .copy{margin-top:22px;font-size:.85rem;opacity:.8}
 })();
 document.querySelectorAll('.ano').forEach(function(e){e.textContent=new Date().getFullYear()});
 </script>
+<style>
+.share-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;font-family:'Fredoka',system-ui,sans-serif;font-weight:500;font-size:1rem;background:#B34F0A;color:#fff;border:0;border-radius:999px;padding:12px 18px;cursor:pointer;box-shadow:0 10px 26px -10px rgba(0,0,0,.55);transition:transform .2s,background .2s}
+.share-fab:hover{background:#9a4308;transform:translateY(-2px)}
+.share-fab:focus-visible{outline:3px solid #2F5568;outline-offset:3px}
+.share-fab svg{width:20px;height:20px;display:block}
+.share-menu{position:fixed;right:18px;bottom:76px;z-index:60;background:#FFFDF7;border-radius:18px;padding:8px;min-width:210px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);display:grid;gap:2px}
+.share-menu[hidden]{display:none}
+.share-menu a,.share-menu button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:600 .98rem 'Nunito',system-ui,sans-serif;color:#2F5568;text-decoration:none;background:none;border:0;border-radius:12px;padding:10px 12px;cursor:pointer}
+.share-menu a:hover,.share-menu button:hover{background:#F6EFE0}
+.share-menu span.i{width:22px;text-align:center;font-size:1.1rem}
+.share-ok{font:600 .9rem 'Nunito',system-ui,sans-serif;color:#2F5568;padding:4px 12px 6px;min-height:1.2em}
+@media print{.share-fab,.share-menu{display:none!important}}
+</style>
+<div class="share-menu" id="share-menu" role="menu" hidden>
+  <a role="menuitem" id="sh-wa" target="_blank" rel="noopener"><span class="i" aria-hidden="true">💬</span>WhatsApp</a>
+  <a role="menuitem" id="sh-fb" target="_blank" rel="noopener"><span class="i" aria-hidden="true">📘</span>Facebook</a>
+  <a role="menuitem" id="sh-in" target="_blank" rel="noopener"><span class="i" aria-hidden="true">💼</span>LinkedIn</a>
+  <a role="menuitem" id="sh-mail"><span class="i" aria-hidden="true">✉️</span>Email</a>
+  <button role="menuitem" type="button" id="sh-copy"><span class="i" aria-hidden="true">🔗</span>Copy link</button>
+  <div class="share-ok" id="sh-ok" role="status"></div>
+</div>
+<button class="share-fab" id="share-fab" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="share-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
+<script>
+(function(){
+  var fab=document.getElementById('share-fab'),menu=document.getElementById('share-menu'),ok=document.getElementById('sh-ok');
+  var url=location.origin+location.pathname,title=document.title,text='Business travel handled from start to finish, with Marta Bravo.';
+  var u=encodeURIComponent(url),t=encodeURIComponent(text);
+  document.getElementById('sh-wa').href='https://wa.me/?text='+t+'%20'+u;
+  document.getElementById('sh-fb').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  document.getElementById('sh-in').href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
+  document.getElementById('sh-mail').href='mailto:?subject='+encodeURIComponent(title)+'&body='+t+'%0A%0A'+u;
+  function close(){menu.hidden=true;fab.setAttribute('aria-expanded','false')}
+  fab.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(navigator.share&&window.matchMedia('(pointer:coarse)').matches){
+      navigator.share({title:title,text:text,url:url}).catch(function(){});return;
+    }
+    menu.hidden=!menu.hidden;fab.setAttribute('aria-expanded',String(!menu.hidden));ok.textContent='';
+  });
+  document.getElementById('sh-copy').addEventListener('click',function(){
+    try{navigator.clipboard.writeText(url).then(function(){ok.textContent='Link copied!'},function(){ok.textContent=url})}catch(err){ok.textContent=url}
+  });
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){close();fab.focus()}});
+})();
+</script>
 </body>
 </html>
