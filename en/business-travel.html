@@ -157,7 +157,7 @@ footer .copy{margin-top:22px;font-size:.85rem;opacity:.8}
     <h2>What I take care of</h2>
     <p>Solo or team trips, one-off or frequent.</p>
     <div class="services">
-      <div><span class="ic" aria-hidden="true">✈️</span><h3>Flights</h3><p>Times that fit the schedule, with the right baggage and change conditions.</p></div>
+      <div><span class="ic" aria-hidden="true">✈️</span><h3>Flight + hotel</h3><p>Flights and accommodation together, with times that fit the schedule and the right baggage.</p></div>
       <div><span class="ic" aria-hidden="true">🏨</span><h3>Hotels</h3><p>Accommodation close to the office, the client or the event venue.</p></div>
       <div><span class="ic" aria-hidden="true">🚗</span><h3>Cars and transfers</h3><p>Car hire or airport transfers, so you arrive stress-free.</p></div>
       <div><span class="ic" aria-hidden="true">🎤</span><h3>Trade fairs and conferences</h3><p>Trips to events, booked well in advance.</p></div>
@@ -206,8 +206,8 @@ footer .copy{margin-top:22px;font-size:.85rem;opacity:.8}
           <div class="f"><label for="pessoas">Number of travellers</label><input id="pessoas" name="pessoas" type="number" min="1" value="1"></div>
           <div class="f full"><span class="lbl" id="precisa-lbl">What do you need?</span>
             <div class="checks" role="group" aria-labelledby="precisa-lbl">
-              <label><input type="checkbox" name="precisa" value="Flight" checked> Flight</label>
-              <label><input type="checkbox" name="precisa" value="Hotel" checked> Hotel</label>
+              <label><input type="radio" name="tipo" value="Flight + hotel" checked> Flight + hotel</label>
+              <label><input type="radio" name="tipo" value="Hotel only"> Hotel only</label>
               <label><input type="checkbox" name="precisa" value="Car"> Car</label>
               <label><input type="checkbox" name="precisa" value="Transfer"> Transfer</label>
               <label><input type="checkbox" name="precisa" value="Insurance"> Insurance</label>
@@ -278,7 +278,7 @@ footer .copy{margin-top:22px;font-size:.85rem;opacity:.8}
     if(!v('destino'))miss.push('the destination');
     if(miss.length){erro.textContent='Please add '+miss.join(', ')+'.';return}
     erro.textContent='';
-    var precisa=[].slice.call(form.querySelectorAll('input[name=precisa]:checked')).map(function(c){return c.value});
+    var precisa=[].slice.call(form.querySelectorAll('input[name=tipo]:checked,input[name=precisa]:checked')).map(function(c){return c.value});
     var lines=['Hi Marta! I would like to request a proposal for a business trip.',''];
     if(v('empresa'))lines.push('Company: '+v('empresa'));
     lines.push('Name: '+v('nome'));

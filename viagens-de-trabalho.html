@@ -157,7 +157,7 @@ footer .copy{margin-top:22px;font-size:.85rem;opacity:.8}
     <h2>O que trato por si</h2>
     <p>Viagens individuais ou de equipa, pontuais ou frequentes.</p>
     <div class="services">
-      <div><span class="ic" aria-hidden="true">✈️</span><h3>Voos</h3><p>Horários que encaixam na agenda, com a bagagem e as condições de alteração certas.</p></div>
+      <div><span class="ic" aria-hidden="true">✈️</span><h3>Voo + hotel</h3><p>Voo e alojamento juntos, com horários que encaixam na agenda e a bagagem certa.</p></div>
       <div><span class="ic" aria-hidden="true">🏨</span><h3>Hotéis</h3><p>Alojamento perto do escritório, do cliente ou do local do evento.</p></div>
       <div><span class="ic" aria-hidden="true">🚗</span><h3>Carro e transferes</h3><p>Aluguer de carro ou transfere do aeroporto, para chegar sem stress.</p></div>
       <div><span class="ic" aria-hidden="true">🎤</span><h3>Feiras e congressos</h3><p>Deslocações para eventos, com reservas feitas com antecedência.</p></div>
@@ -206,8 +206,8 @@ footer .copy{margin-top:22px;font-size:.85rem;opacity:.8}
           <div class="f"><label for="pessoas">Número de pessoas</label><input id="pessoas" name="pessoas" type="number" min="1" value="1"></div>
           <div class="f full"><span class="lbl" id="precisa-lbl">O que precisa?</span>
             <div class="checks" role="group" aria-labelledby="precisa-lbl">
-              <label><input type="checkbox" name="precisa" value="Voo" checked> Voo</label>
-              <label><input type="checkbox" name="precisa" value="Hotel" checked> Hotel</label>
+              <label><input type="radio" name="tipo" value="Voo + hotel" checked> Voo + hotel</label>
+              <label><input type="radio" name="tipo" value="Só hotel"> Só hotel</label>
               <label><input type="checkbox" name="precisa" value="Carro"> Carro</label>
               <label><input type="checkbox" name="precisa" value="Transfere"> Transfere</label>
               <label><input type="checkbox" name="precisa" value="Seguro"> Seguro</label>
@@ -278,7 +278,7 @@ footer .copy{margin-top:22px;font-size:.85rem;opacity:.8}
     if(!v('destino'))miss.push('o destino');
     if(miss.length){erro.textContent='Falta indicar '+miss.join(', ')+'.';return}
     erro.textContent='';
-    var precisa=[].slice.call(form.querySelectorAll('input[name=precisa]:checked')).map(function(c){return c.value});
+    var precisa=[].slice.call(form.querySelectorAll('input[name=tipo]:checked,input[name=precisa]:checked')).map(function(c){return c.value});
     var lines=['Olá Marta! Gostava de pedir uma proposta para uma viagem de trabalho.',''];
     if(v('empresa'))lines.push('Empresa: '+v('empresa'));
     lines.push('Nome: '+v('nome'));
