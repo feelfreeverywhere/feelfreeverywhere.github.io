@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business travel | Always Feel Free Everywhere</title>
+<meta name="description" content="Business travel for companies and professionals: flights, hotels, cars and events, with a single point of contact. Marta Bravo, iCliGo Travel Partner (RNAVT 3301).">
+<link rel="alternate" hreflang="en" href="https://feelfreeverywhere.github.io/viagens-de-trabalho.html">
+<link rel="alternate" hreflang="en" href="https://feelfreeverywhere.github.io/en/business-travel.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6EFE0;--cream-deep:#EFE5CE;--petrol:#2F5568;--petrol-dark:#1F3B4A;--petrol-soft:#3F6F88;
+  --sand:#E3B25C;--ink:#33393C;--orange:#B34F0A;--white:#FFFDF7;--line:#DCD3BF;
+  --head:'Fredoka',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{font-family:var(--body);font-size:18px;line-height:1.65;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);font-weight:500;color:var(--petrol);line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,5.6vw,3.8rem);color:var(--white)}
+h2{font-size:clamp(1.8rem,3.8vw,2.5rem);margin-bottom:.5em;color:var(--orange);font-weight:600}
+h3{font-size:1.2rem;margin-bottom:.3em}
+p{max-width:64ch}
+a{color:var(--petrol);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+section{padding:clamp(56px,8vw,96px) 0}
+.kicker{font-family:var(--head);font-weight:500;color:var(--sand);letter-spacing:.08em;text-transform:uppercase;font-size:.95rem;margin-bottom:14px}
+
+/* topo */
+.hero{background:var(--petrol-dark);color:#E6EDF0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-140px;top:-160px;width:460px;height:460px;border-radius:50%;background:var(--sand);opacity:.12}
+.top{display:flex;align-items:center;gap:18px;padding:18px 0;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white);font-family:var(--head);font-weight:500;font-size:1.05rem;line-height:1.15}
+.brand img{border-radius:50%;display:block}
+.brand small{display:block;color:var(--sand);font-family:var(--body);font-weight:700;font-size:.78rem;letter-spacing:.03em}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:24px}
+.top nav a{color:var(--white);text-decoration:none;font-weight:700}
+.top nav a:hover{text-decoration:underline}
+.top a.lang{font-family:var(--head);border:2px solid var(--white);border-radius:999px;padding:5px 12px;line-height:1}
+@media(max-width:760px){.top nav a.hide-m{display:none}}
+.hero-body{position:relative;z-index:1;padding:clamp(40px,7vw,84px) 0 clamp(56px,8vw,96px);display:grid;grid-template-columns:1.4fr .6fr;gap:48px;align-items:center}
+.hero-body p.lead{font-size:1.2rem;margin:22px 0 32px;color:#DCE6EA}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.facts{display:grid;gap:14px}
+.facts div{border-left:3px solid var(--sand);padding:4px 0 4px 16px}
+.facts b{display:block;font-family:var(--head);font-weight:500;color:var(--white);font-size:1.15rem}
+.facts span{font-size:.95rem;color:#C9D6DC}
+@media(max-width:860px){.hero-body{grid-template-columns:1fr}}
+
+.btn{display:inline-block;font-family:var(--head);font-weight:500;font-size:1.05rem;border-radius:999px;padding:13px 26px;text-decoration:none;border:2px solid var(--petrol);background:var(--petrol);color:var(--white);cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--petrol-soft);border-color:var(--petrol-soft)}
+.btn.sand{background:var(--sand);border-color:var(--sand);color:#2a2a2a}
+.btn.sand:hover{background:#ecc27c;border-color:#ecc27c}
+.btn.line{background:transparent;color:var(--white);border-color:rgba(255,255,255,.7)}
+.btn.line:hover{background:rgba(255,255,255,.1)}
+.btn.ghost{background:transparent;color:var(--petrol)}
+.btn.ghost:hover{background:var(--cream)}
+
+/* servicos */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.services div{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px 22px}
+.services .ic{font-size:1.6rem;line-height:1;margin-bottom:12px;display:block}
+.services p{font-size:.98rem;line-height:1.55}
+@media(max-width:900px){.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.services{grid-template-columns:1fr}}
+
+/* porque */
+.why{background:var(--cream)}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 56px;margin-top:34px}
+.why-grid div{border-left:4px solid var(--orange);padding-left:20px}
+@media(max-width:720px){.why-grid{grid-template-columns:1fr}}
+
+/* passos */
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.steps li{counter-increment:s;border-top:3px solid var(--petrol);padding-top:18px}
+.steps li::before{content:"0" counter(s);display:block;font-family:var(--head);font-weight:600;color:var(--sand);font-size:1.6rem;margin-bottom:6px}
+.steps p{font-size:.98rem;line-height:1.55}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* formulario */
+.req{background:var(--cream)}
+.form-card{background:var(--white);border-radius:24px;padding:clamp(24px,5vw,44px);box-shadow:0 22px 50px -30px rgba(47,85,104,.6)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+label,.lbl{font-weight:700;font-size:.98rem;color:var(--petrol)}
+label i,.lbl i{font-weight:400;color:#7a7a7a;font-style:normal}
+input,textarea{font:inherit;color:var(--ink);background:var(--cream);border:2px solid transparent;border-radius:12px;padding:12px 14px;width:100%}
+input:hover,textarea:hover{border-color:var(--cream-deep)}
+input:focus,textarea:focus{border-color:var(--petrol-soft);background:var(--white)}
+textarea{min-height:110px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.checks label{display:inline-flex;align-items:center;gap:8px;background:var(--cream);border-radius:999px;padding:8px 16px;font-weight:600;color:var(--ink);cursor:pointer}
+.checks input{width:auto;accent-color:var(--petrol)}
+.fine{font-size:.9rem;color:#666;margin-top:14px}
+@media(max-width:620px){.fgrid{grid-template-columns:1fr}}
+.result{display:none;margin-top:28px;background:var(--cream);border-radius:18px;padding:22px}
+.result.on{display:block}
+.result pre{white-space:pre-wrap;font-family:var(--body);font-size:1rem;background:var(--white);border-radius:12px;padding:14px 16px;margin:12px 0 16px}
+.status{margin-top:10px;font-weight:700;color:var(--petrol);min-height:1.5em}
+
+/* rodape */
+footer{background:var(--petrol-dark);color:var(--cream);padding:48px 0 40px}
+footer .cols{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:end}
+footer a{color:var(--cream)}
+footer .flogo{border-radius:50%;display:block;margin-bottom:12px}
+footer .name{font-family:var(--head);font-size:1.25rem}
+footer .role{color:var(--sand);font-weight:700}
+footer .mid{text-align:center}
+footer .qr{display:inline-flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;font-size:.9rem}
+footer .qr img{border-radius:10px;background:#fff;display:block}
+footer .right{text-align:right}
+footer .icligo{display:inline-block;margin:10px 0 4px}footer .icligo img{display:block;height:auto}
+footer .copy{margin-top:22px;font-size:.85rem;opacity:.8}
+@media(max-width:720px){footer .cols{grid-template-columns:1fr}footer .mid,footer .right{text-align:left}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="./"><img src="../img/logo.png" width="48" height="48" alt=""><span>Always Feel Free Everywhere<small>BUSINESS TRAVEL</small></span></a>
+      <nav aria-label="Main">
+        <a class="hide-m" href="#servicos">Services</a>
+        <a class="hide-m" href="#pedido">Request a proposal</a>
+        <a class="hide-m" href="./">Leisure travel</a>
+        <a class="lang" href="../viagens-de-trabalho.html" lang="pt-PT" hreflang="pt-PT" aria-label="Ver em português">PT</a>
+      </nav>
+    </div>
+    <div class="hero-body">
+      <div>
+        <p class="kicker">Companies and professionals</p>
+        <h1>Business travel, handled from start to finish.</h1>
+        <p class="lead">I organise your company's trips, from flights and hotels to car hire and transfers. With a single point of contact and clear proposals, your team only has to focus on the work.</p>
+        <div class="actions">
+          <a class="btn sand" href="#pedido">Request a proposal</a>
+          <a class="btn line" href="https://wa.me/351933716161" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>A single point of contact</b><span>From request to return</span></div>
+        <div><b>Registered agency</b><span>iCliGo · RNAVT 3301</span></div>
+        <div><b>Support during the trip</b><span>For changes and the unexpected</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="servicos">
+  <div class="wrap">
+    <h2>What I take care of</h2>
+    <p>Solo or team trips, one-off or frequent.</p>
+    <div class="services">
+      <div><span class="ic" aria-hidden="true">✈️</span><h3>Flights</h3><p>Times that fit the schedule, with the right baggage and change conditions.</p></div>
+      <div><span class="ic" aria-hidden="true">🏨</span><h3>Hotels</h3><p>Accommodation close to the office, the client or the event venue.</p></div>
+      <div><span class="ic" aria-hidden="true">🚗</span><h3>Cars and transfers</h3><p>Car hire or airport transfers, so you arrive stress-free.</p></div>
+      <div><span class="ic" aria-hidden="true">🎤</span><h3>Trade fairs and conferences</h3><p>Trips to events, booked well in advance.</p></div>
+      <div><span class="ic" aria-hidden="true">👥</span><h3>Team travel</h3><p>Groups, off-site meetings and incentive trips.</p></div>
+      <div><span class="ic" aria-hidden="true">🔁</span><h3>Changes</h3><p>Meeting moved to another day? I handle the changes and the new times.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Why work with me</h2>
+    <div class="why-grid">
+      <div><h3>Save time</h3><p>Send your request once and get a complete proposal, without comparing websites or handling each booking yourself.</p></div>
+      <div><h3>Clear proposals</h3><p>Flights, hotel, transport and the total price on one page, with the conditions of each fare.</p></div>
+      <div><h3>An officially registered agency</h3><p>I work with iCliGo, registered with Portugal's RNAVT under number 3301.</p></div>
+      <div><h3>Ongoing support</h3><p>I'm available during the trip to help with delays, changes or whatever is needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Send your request</h3><p>Destination, dates, number of travellers and what you need.</p></li>
+      <li><h3>Get your proposal</h3><p>One or more options, with the total price and the conditions.</p></li>
+      <li><h3>I book and follow up</h3><p>Once approved, I make the bookings and send all the documents.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="req" id="pedido">
+  <div class="wrap">
+    <div class="form-card">
+      <h2>Request a proposal</h2>
+      <p>Fill in what you already know. We'll sort out the rest later.</p>
+      <form id="form" novalidate>
+        <div class="fgrid">
+          <div class="f"><label for="empresa">Company</label><input id="empresa" name="empresa" autocomplete="organization"></div>
+          <div class="f"><label for="nome">Your name</label><input id="nome" name="nome" autocomplete="name" required></div>
+          <div class="f"><label for="telefone">Phone or WhatsApp</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +351 912 345 678"></div>
+          <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="e.g. name@company.com"></div>
+          <div class="f full"><label for="destino">Destination <i>(city and, if you know it, the meeting or event venue)</i></label><input id="destino" name="destino" placeholder="e.g. Madrid, IFEMA" required></div>
+          <div class="f"><label for="datas">Dates <i>(outbound and return)</i></label><input id="datas" name="datas"></div>
+          <div class="f"><label for="pessoas">Number of travellers</label><input id="pessoas" name="pessoas" type="number" min="1" value="1"></div>
+          <div class="f full"><span class="lbl" id="precisa-lbl">What do you need?</span>
+            <div class="checks" role="group" aria-labelledby="precisa-lbl">
+              <label><input type="checkbox" name="precisa" value="Flight" checked> Flight</label>
+              <label><input type="checkbox" name="precisa" value="Hotel" checked> Hotel</label>
+              <label><input type="checkbox" name="precisa" value="Car"> Car</label>
+              <label><input type="checkbox" name="precisa" value="Transfer"> Transfer</label>
+              <label><input type="checkbox" name="precisa" value="Insurance"> Insurance</label>
+            </div>
+          </div>
+          <div class="f full"><label for="notas">Anything else? <i>(optional)</i></label><textarea id="notas" name="notas" placeholder="Meeting times, airline preferences, budget limit, invoicing details…"></textarea></div>
+        </div>
+        <p class="fine" id="erro" role="alert"></p>
+        <div style="margin-top:20px"><button class="btn" type="submit">Prepare my request</button></div>
+        <p class="fine">Requesting a proposal doesn't commit you to anything. We only use your details to reply.</p>
+      </form>
+
+      <div class="result" id="result" tabindex="-1">
+        <h3>Your request is ready</h3>
+        <p>It hasn't been sent yet. Choose how you'd like to send it:</p>
+        <pre id="msg"></pre>
+        <div class="actions">
+          <a class="btn sand" id="wa" href="#" target="_blank" rel="noopener">Send via WhatsApp</a>
+          <a class="btn ghost" id="mail" href="#">Send by email</a>
+          <button class="btn ghost" id="copy" type="button">Copy request</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <p class="fine">If your email doesn't open, copy the request and send it to always.feel.free.everywhere@gmail.com.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="flogo" src="../img/logo.png" width="72" height="72" alt="">
+        <div class="name">Marta Bravo</div>
+        <div class="role">Travel Partner</div>
+        <a class="icligo" href="https://www.icligo.com/en" target="_blank" rel="noopener" aria-label="iCliGo agency website"><img src="../img/icligo.png" width="110" height="43" alt="iCliGo"></a>
+        <div>RNAVT 3301</div>
+      </div>
+      <div class="mid">
+        <a class="qr" href="https://www.instagram.com/alwaysfeelfreeeverywhere/" target="_blank" rel="noopener">
+          <img src="../img/qr-instagram.svg" width="96" height="96" alt="QR code for Instagram @alwaysfeelfreeeverywhere">
+          <span>Instagram</span>
+        </a>
+      </div>
+      <div class="right">
+        <div>📞 +351 933 716 161</div>
+        <div>✉️ always.feel.free.everywhere@gmail.com</div>
+        <div>🌴 <a href="./">Leisure travel</a></div>
+      </div>
+    </div>
+    <div class="copy">&copy; <span class="ano">2026</span> Always Feel Free Everywhere &middot; Marta Bravo. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('form'),erro=document.getElementById('erro'),
+      result=document.getElementById('result'),msgEl=document.getElementById('msg'),
+      wa=document.getElementById('wa'),mail=document.getElementById('mail'),
+      copyBtn=document.getElementById('copy'),status=document.getElementById('status');
+  var text='';
+  function v(id){return document.getElementById(id).value.trim()}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var miss=[];
+    if(!v('nome'))miss.push('your name');
+    if(!v('telefone')&&!v('email'))miss.push('a phone number or email');
+    if(!v('destino'))miss.push('the destination');
+    if(miss.length){erro.textContent='Please add '+miss.join(', ')+'.';return}
+    erro.textContent='';
+    var precisa=[].slice.call(form.querySelectorAll('input[name=precisa]:checked')).map(function(c){return c.value});
+    var lines=['Hi Marta! I would like to request a proposal for a business trip.',''];
+    if(v('empresa'))lines.push('Company: '+v('empresa'));
+    lines.push('Name: '+v('nome'));
+    if(v('telefone'))lines.push('Phone: '+v('telefone'));
+    if(v('email'))lines.push('Email: '+v('email'));
+    lines.push('Destination: '+v('destino'));
+    if(v('datas'))lines.push('Dates: '+v('datas'));
+    lines.push('Travellers: '+(v('pessoas')||'1'));
+    if(precisa.length)lines.push('Needs: '+precisa.join(', '));
+    if(v('notas'))lines.push('Notes: '+v('notas'));
+    text=lines.join('\n');
+    msgEl.textContent=text;
+    wa.href='https://wa.me/351933716161?text='+encodeURIComponent(text);
+    mail.href='mailto:always.feel.free.everywhere@gmail.com?subject='+encodeURIComponent('Proposal request – business trip')+'&body='+encodeURIComponent(text);
+    status.textContent='';
+    result.classList.add('on');
+    result.focus();
+    result.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  copyBtn.addEventListener('click',function(){
+    try{
+      navigator.clipboard.writeText(text).then(function(){status.textContent='Request copied.'},function(){status.textContent='Could not copy. Select the text above and copy it manually.'});
+    }catch(err){status.textContent='Could not copy. Select the text above and copy it manually.'}
+  });
+})();
+document.querySelectorAll('.ano').forEach(function(e){e.textContent=new Date().getFullYear()});
+</script>
+</body>
+</html>
