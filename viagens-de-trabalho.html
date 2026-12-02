@@ -198,6 +198,7 @@ footer .copy{margin-top:22px;font-size:.85rem;opacity:.8}
       <h2>Pedir proposta</h2>
       <p>Preencha o que já sabe. O resto ajustamos depois.</p>
       <form id="form" novalidate>
+        <div style="position:absolute;left:-5000px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <div class="fgrid">
           <div class="f"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization"></div>
           <div class="f"><label for="nome">O seu nome</label><input id="nome" name="nome" autocomplete="name" required></div>
@@ -292,6 +293,7 @@ footer .copy{margin-top:22px;font-size:.85rem;opacity:.8}
     if(precisa.length)lines.push('Precisa de: '+precisa.join(', '));
     if(v('notas'))lines.push('Notas: '+v('notas'));
     text=lines.join('\n');
+    registarPedido('trabalho',{empresa:v('empresa'),nome:v('nome'),telefone:v('telefone'),email:v('email'),destino:v('destino'),datas:v('datas'),pessoas:v('pessoas'),precisa:precisa.join(', '),notas:v('notas'),website:v('website')});
     msgEl.textContent=text;
     wa.href='https://wa.me/351933716161?text='+encodeURIComponent(text);
     mail.href='mailto:always.feel.free.everywhere@gmail.com?subject='+encodeURIComponent('Pedido de proposta – viagem de trabalho')+'&body='+encodeURIComponent(text);
@@ -355,5 +357,6 @@ document.querySelectorAll('.ano').forEach(function(e){e.textContent=new Date().g
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){close();fab.focus()}});
 })();
 </script>
+<script src="pedidos.js"></script>
 </body>
 </html>
