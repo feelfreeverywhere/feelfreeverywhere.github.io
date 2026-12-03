@@ -32,6 +32,19 @@
   var lista = document.getElementById("ml-list");
   if (!home && !lista) return;
 
+  // A partir de terça, 8 de dezembro de 2026, a Memory Lane substitui o Destino da semana na página inicial.
+  var TROCA = new Date("2026-12-08T00:00:00Z").getTime();
+  var agora = window.__mlAgora || Date.now();
+  if (home && agora >= TROCA) {
+    var semana = document.getElementById("destino-da-semana");
+    if (semana) {
+      semana.hidden = true;
+      semana.parentNode.insertBefore(home, semana);
+      var navW = document.getElementById("nav-week");
+      if (navW) navW.hidden = true;
+    }
+  }
+
   fetch(API).then(function (r) { return r.json(); }).then(function (lista0) {
     var mems = [];
     (lista0 || []).forEach(function (r) {
