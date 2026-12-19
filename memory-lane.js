@@ -2,8 +2,8 @@
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzRykb5ASMqtDPtPJvJjN-HGvwxWS6GWo1DefYr8ZHrM4fNacDGe1VmkQVu6Wdl9tEN/exec";
   var en = (document.documentElement.lang || "").indexOf("en") === 0;
-  var L = en ? { tips: "Tips for the next travellers", all: "All", none: "The first memories will appear here soon.", prev: "Previous", next: "Next", go: "Go to memory " }
-             : { tips: "Dicas para quem vai a seguir", all: "Todos", none: "As primeiras memórias vão aparecer aqui em breve.", prev: "Anterior", next: "Seguinte", go: "Ir para a memória " };
+  var L = en ? { tips: "Tips for the next travellers", all: "All", none: "The first memories will appear here soon.", prev: "Previous", next: "Next", go: "Go to memory ", foto: "Photo ", fprev: "Previous photo", fnext: "Next photo" }
+             : { tips: "Dicas para quem vai a seguir", all: "Todos", none: "As primeiras memórias vão aparecer aqui em breve.", prev: "Anterior", next: "Seguinte", go: "Ir para a memória ", foto: "Foto ", fprev: "Foto anterior", fnext: "Foto seguinte" };
 
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
@@ -14,15 +14,8 @@
   function cap(s) { s = s.trim(); return s.charAt(0).toUpperCase() + s.slice(1); }
   function card(m, comDicas) {
     var c = el("article", "ml-card");
-    if (m.foto) {
-      var img = el("img", "ml-foto");
-      img.src = m.foto;
-      img.alt = m.destino;
-      img.loading = "lazy";
-      img.referrerPolicy = "no-referrer";
-      img.onerror = function () { img.remove(); };
-      c.appendChild(img);
-    }
+    var fotos = m.fotos && m.fotos.length ? m.fotos : (m.foto ? [m.foto] : []);
+    if (fotos.length) c.appendChild(galeria(fotos, m.destino));
     c.appendChild(el("p", "ml-quote", "“" + m.memoria + "”"));
     var who = el("p", "ml-who");
     who.appendChild(el("b", "", m.nome));
@@ -37,13 +30,67 @@
     return c;
   }
 
+  // Fotos de uma memória: 1 foto fica como antes; várias fazem um mini-carrossel (setas, pontos, tocar na foto passa à seguinte).
+  function galeria(fotos, destino) {
+    var box = el("div", "ml-fotos"), imgs = [], dots = [], atual = 0;
+    var bar = el("div", "ml-fdots");
+    function vivas() { return imgs.filter(function (x) { return !x.falhou; }); }
+    function ir(n) {
+      var v = vivas();
+      if (!v.length) { box.remove(); return; }
+      atual = (n + v.length) % v.length;
+      imgs.forEach(function (x, k) { x.hidden = x !== v[atual]; dots[k].hidden = x.falhou; dots[k].setAttribute("aria-current", String(x === v[atual])); });
+      box.classList.toggle("uma", v.length < 2);
+    }
+    fotos.forEach(function (u, k) {
+      var img = el("img", "ml-foto");
+      img.src = u;
+      img.alt = destino + (fotos.length > 1 ? " (" + (k + 1) + "/" + fotos.length + ")" : "");
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.hidden = k > 0;
+      img.onerror = function () { img.falhou = true; ir(Math.min(atual, vivas().length - 1)); };
+      box.appendChild(img);
+      imgs.push(img);
+      var d = el("button");
+      d.type = "button";
+      d.setAttribute("aria-label", L.foto + (k + 1));
+      d.addEventListener("click", function (e) { e.stopPropagation(); ir(vivas().indexOf(img)); });
+      bar.appendChild(d);
+      dots.push(d);
+    });
+    if (fotos.length > 1) {
+      var p = el("button", "ml-fbtn ml-fprev", "\u2039"), n = el("button", "ml-fbtn ml-fnext", "\u203A");
+      p.type = n.type = "button";
+      p.setAttribute("aria-label", L.fprev);
+      n.setAttribute("aria-label", L.fnext);
+      p.addEventListener("click", function (e) { e.stopPropagation(); ir(atual - 1); });
+      n.addEventListener("click", function (e) { e.stopPropagation(); ir(atual + 1); });
+      box.addEventListener("click", function () { ir(atual + 1); });
+      box.appendChild(p);
+      box.appendChild(n);
+      box.appendChild(bar);
+    }
+    ir(0);
+    return box;
+  }
+
   var home = document.getElementById("ml-home");
   var lista = document.getElementById("ml-list");
   if (!home && !lista) return;
 
   // Foto (opcional, 1 por memória): em cima do cartão, mesma altura em todos, cortada ao centro.
   var st = document.createElement("style");
-  st.textContent = ".ml-foto{display:block;width:calc(100% + 52px);margin:-26px -26px 18px;height:220px;object-fit:cover;object-position:center;border-radius:16px 16px 0 0}";
+  st.textContent = ".ml-fotos{position:relative;margin:-26px -26px 18px;border-radius:16px 16px 0 0;overflow:hidden}"
+    + ".ml-foto{display:block;width:100%;height:220px;object-fit:cover;object-position:center}"
+    + ".ml-foto[hidden]{display:none}"
+    + ".ml-fotos:not(.uma){cursor:pointer}"
+    + ".ml-fbtn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,253,248,.88);color:var(--petrol,#36606F);font-size:22px;line-height:32px;cursor:pointer;box-shadow:0 4px 12px -4px rgba(0,0,0,.4)}"
+    + ".ml-fprev{left:10px}.ml-fnext{right:10px}"
+    + ".ml-fdots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}"
+    + ".ml-fdots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(255,253,248,.7);cursor:pointer;transition:width .2s}"
+    + ".ml-fdots button[aria-current=true]{background:#fff;width:20px}"
+    + ".ml-fotos.uma .ml-fbtn,.ml-fotos.uma .ml-fdots{display:none}";
   st.textContent += ".ml-car-wrap{position:relative;margin-bottom:clamp(40px,7vw,80px)}.ml-car-wrap .ml-car{margin-bottom:0!important}"
     + ".ml-car{display:flex!important;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 14px;scrollbar-width:none}"
     + ".ml-car::-webkit-scrollbar{display:none}"
@@ -118,7 +165,7 @@
     var mems = [];
     (lista0 || []).forEach(function (r) {
       if (!r.nome || !r.memoria) return;
-      mems.push({ nome: String(r.nome).trim(), destino: cap(String(r.destino || "")), quando: String(r.quando || "").trim(), memoria: String(r.memoria).trim(), dicas: String(r.dicas || "").trim(), foto: /^https:\/\//.test(String(r.foto || "")) ? String(r.foto) : "" });
+      mems.push({ nome: String(r.nome).trim(), destino: cap(String(r.destino || "")), quando: String(r.quando || "").trim(), memoria: String(r.memoria).trim(), dicas: String(r.dicas || "").trim(), foto: /^https:\/\//.test(String(r.foto || "")) ? String(r.foto) : "", fotos: (r.fotos || []).map(String).filter(function (u) { return /^https:\/\//.test(u); }) });
     });
 
     if (home) {
